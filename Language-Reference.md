@@ -1,4 +1,5 @@
-# Primitive Types
+# Type
+## Primitives
 * sbyte
 * byte
 * int16
