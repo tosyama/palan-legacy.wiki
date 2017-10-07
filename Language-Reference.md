@@ -1,3 +1,8 @@
+# Entry Point
+The process starts from top level, not main function.
+
+# Variable Declaration
+
 # Type
 ## Primitives
 * sbyte
