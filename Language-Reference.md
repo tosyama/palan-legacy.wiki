@@ -1,7 +1,16 @@
 # Entry Point
-The process starts from top level, not main function.
+Your program starts from top level, not main function.
 
 # Variable Declaration
+Type name is first, and you can write variable name after that.   
+e.g.)
+```
+int32 i; 	// i is int64.
+int32 i1, i2;	// multiple declaration with ','.
+int32 i3, int64 i4;
+
+int32 x, y = 1, 2;	// you can initialize variables using multiple expression.
+```
 
 # Type
 ## Primitives
