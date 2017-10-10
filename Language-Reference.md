@@ -2,7 +2,7 @@
 Your program starts from top level, not main function.
 
 # Variable Declaration
-Type name is first, and you can write variable name after that.   
+'Type name' is first, and you can write variable name after that.   
 e.g.)
 ```
 int32 i; 	// i is int64.
