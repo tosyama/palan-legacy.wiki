@@ -24,5 +24,5 @@ int32 x, y = 1, 2;	// you can initialize variables using multiple expression.
 * uint64
 
 ## Integer Promotion Rule
-Operation with only unsigned integers are promoted uint64.  
-Operation with include signed integer are promoted int64.
+Operation with only unsigned integers are promoted to uint64.  
+Operation with include signed integer are promoted to int64.
