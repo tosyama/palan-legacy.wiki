@@ -166,3 +166,44 @@ The Palan compiler pac works on the following environment.
 
 # Installation
 Palan ver.0.1 does not provide a binary file for installation. You need to clone and build the source from github. Please read README.md for the build method.
+
+# Command line reference
+The Palan compiler (pac) is the command line tool on the console.
+- Display help
+
+```
+$ pac -h
+```
+You can check command line options.
+
+- Display version information
+
+```
+$ pac -v
+```
+- Compile and show assembly
+```
+$ pac -S foo.pa
+```
+The assembly code is output to standard output.
+
+- Compile and create object file
+```
+$ pac -c foo.pa
+```
+foo.o is created in the current directory. The object file name is the file name excluding the extension of the source code + ".o".  
+Note: Object files can be made into executable files by linking with ld command. However, combining of multiple object files can not be supported by the current Palan.
+
+- Compile and create executable file
+```
+$ pac -o foo foo.pa
+```
+In the above example, an object file "foo.o" and an executable file "foo" are generated.
+
+- Compile and run immediately
+```
+$ pac foo.pa
+```
+Generate and execute the executable file named a.out. After execution, the object file and executable file are deleted.
+
+
