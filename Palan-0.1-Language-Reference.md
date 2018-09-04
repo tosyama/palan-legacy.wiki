@@ -275,3 +275,15 @@ int32[3,4] m = arrayOfMat[9];  // Treat as 2 dimension array.
 
 # Expression
 The syntax that returns a value is called an expression. Expressions can be concatenated until separated by ";" to form a statement.
+
+## Literal
+Fixed values ​​can be written directly in the source code.
+
+|Name|Description|Example|
+|:--|:--|:--|
+|Integer literal|Fixed integer value. It is treated as signed 64 bit integer. It is written in decimal.|-12345 12345|
+|Unsigned integer literal|Fixed value of positive integer. It is treated as an unsigned 64 bit integer. Add u after the decimal number.|12345u|
+|String Literal|A fixed value for the string. It can only be used as argument of C language function at ver0.1. Escape sequences are available.|”Hello World!\n”|
+
+Array literal is not supposed at ver 0.1.
+
