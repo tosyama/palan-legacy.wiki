@@ -206,4 +206,36 @@ $ pac foo.pa
 ```
 Generate and execute the executable file named a.out. After execution, the object file and executable file are deleted.
 
+# comment
+After "//" description, it becomes a comment. The description is ignored until the end of the line and is not regarded as a program.
 
+```
+// This is a comment.
+```
+
+# Primitive types
+
+In ver.0.1, only integer type can be available.  
+
+|Type name|Description|Minimum|Maximum|
+|:--------|:----------|:------|:------|
+|sbyte|signed 8bit integer|-128|127|
+|byte|unsigned 8bit integer|0|255|
+|int16|signed 16bit integer|-32768|-32767|
+|uint16|unsigned 16bit integer|0|65535|
+|int32|signed 32bit integer|-2147483648|2147483647|
+|uint32|unsigned 32bit integer|0|4294967295|
+|int64|singed 64bit integer|-9223372036854775808|9223372036854775807|
+|uint64|unsigned 64bit integer|0|18446744073709551615|
+
+# Variable
+
+## Variable declaration
+Variables must be declared in advance before they can be used.
+Declare the variable by writing the variable name after the type name. Variables can be used in the scope (area enclosed by "{" and "}").
+
+```
+int32 i;     // Declaration of 32bit integer variable i. 
+int16 x, y;  // Declaration of 16bit integer variable x and y. 
+byte b, sbyte sb;  // Declaration of unsigned 8bit integer variable b and signed 8bit integer sb. 
+```
