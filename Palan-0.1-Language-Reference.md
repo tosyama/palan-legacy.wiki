@@ -239,3 +239,39 @@ int32 i;     // Declaration of 32bit integer variable i.
 int16 x, y;  // Declaration of 16bit integer variable x and y. 
 byte b, sbyte sb;  // Declaration of unsigned 8bit integer variable b and signed 8bit integer sb. 
 ```
+You can initialize variables with with = in declaration. To declare  multiple variable, write an initial values on the right side of = with separated by ",".
+```
+int32 i = 0;
+int16 x, y = 3, 4;
+byte b, sbyte sb = 1u, -1;
+
+x + y -> i;  // i is result of 3+4
+```
+
+## Array variable
+Fixed-length arrays is available . Array variables must be declared before they can be used. Describe the number of elements in []. You can also declare multidimensional arrays by separating them with ",". The number of elements specified must be a fixed value, and it is limited to integer literals, constants or computations between them.
+
+When using, specify an index from 0 to the number of elements-1 in []. An preferred expression can be specified as an index, but do not exceed the range. If the array index beyond the range, it will cause of a crash.
+
+```
+int32[10] a1, a2; // Declaration  array variable of 10 32bit integers a1, a2.
+int32[3,4] m;     //3x4 multidimensional array. 3 array items that has 4 int32 items.
+
+// Access array item.
+1 -> a1[0]; 10 -> a2[9];
+12 -> m[2,3];
+```
+
+Array of Array
+Array of array can also be used by connecting []. Unlike multidimensional arrays, normal arrays and array of their  reference are generated.
+```
+int32[10][3,4] arrayOfMat; // 
+Array of 10 elements with int32 [3, 4] as elements
+
+123 -> arrayOfMat[9][2,3];
+
+int32[3,4] m = arrayOfMat[9];  // Treat as 2 dimension array.
+```
+
+# Expression
+The syntax that returns a value is called an expression. Expressions can be concatenated until separated by ";" to form a statement.
