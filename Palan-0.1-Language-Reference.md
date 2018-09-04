@@ -1,0 +1,158 @@
+# What is Palan?
+Palan is a programming language (compiler) that is developing little by little, aiming at a language that can be an alternative to C language which is simpler and safer. ver0.1 will be the first code freeze version as the draft version. It still has minimal language features only. Although it seems to operate faster than the script language, it compiles to the assembler and generates an executable file, but performance optimization has not been done yet.
+
+# Design philosophy and policy
+I aim for a language that makes both clarity and simplicity compatible. Also, although it becomes sensuous, the feeling when I'm programming is important for Palan.
+
+# Sample program and explanation
+Although ver0.1 has only the minimum language function, it can be created if it is about the quick sort program as shown below.
+
+```
+ccall int32 printf();
+
+const N = 10;
+
+// start
+int16[N] data;
+int32 i=0;
+
+// init data.
+while i<N {
+    i*13 % 9 -> data[i];
+    i+1 -> i;
+}
+
+// sort
+printf("before:");
+show(data);
+
+printf("after:");
+data ->> quicksort(0, N-1)
+    ->> data
+    -> show();
+
+func show(int16[N] data)
+{
+    int32 i=0;
+    while i<N {
+        printf(" %d", data[i]);
+        i+1 -> i;
+    }
+    printf("\n");
+}
+
+func quicksort(int16[N] >>data, int32 left, right)
+    -> int16[N] data
+{
+    if left >= right {
+        return;
+    }
+
+    int32 i, mid;
+    int32 temp;
+
+    left -> mid;
+    left+1 -> i;
+
+    while i <= right {
+        if data[i] < data[left] {
+            mid+1 -> mid;
+            data[mid] -> temp;
+            data[i] -> data[mid];
+            temp -> data[i];
+        }
+        i+1 -> i;
+    }
+    data[left] -> temp;
+    data[mid] -> data[left];
+    temp -> data[mid];
+
+    data ->> quicksort(left, mid-1)
+        ->> quicksort(mid+1, right)
+        ->> data;
+}
+```
+
+You can compile with the pac command on console to create an executable file as shown below. When you run the executable file, the sequence of numbers before and after of sorting will be displayed.
+
+```
+$ ./pac quicksort.pa -o a.out
+linking: a.out
+$ ./a.out
+before: 0 4 8 3 7 2 6 1 5 0
+after: 0 0 1 2 3 4 5 6 7 8
+```
+
+If you do not specify an option, it will be executed immediately after compilation.
+
+```
+$ ./pac quicksort.pa
+before: 0 4 8 3 7 2 6 1 5 0
+after: 0 0 1 2 3 4 5 6 7 8
+```
+
+## Explanation of the program
+The extension of Palan's file is ".pa".
+There is no start function like main, the program is basically executed in order from the top.
+
+```
+ccall int32 printf();
+```
+
+In the Palan ver0.1, it links with the standard C library by default. By declaring with ccall, you can use preferred functions of the library. Parameter declaration is unnecessary at ver0.1.
+
+```
+const N = 10;
+```
+Constant declaration of the number of elements of the array to be sorted. Constants are used anywhere within the scope. The values ​​can be specified a literal or calculation between literals.
+
+```
+// start
+int16[N] data;
+int32 i=0;
+```
+
+It is a declaration of an array to be sorted and a variable used for counting the loop. int16 is a 16 bit integer, [] is an array, and int32 is a 32 bit integer. // is a comment, ignored until the end of the line.
+
+```
+// init data.
+while i<N {
+    i*13 % 9 -> data[i];
+    i+1 -> i;
+}
+```
+
+Initialize the array with random numbers. while is an iteration statement, repeating the statement in {} as long as i <N is satisfied. -> represents assignment and assigns the value on the left to the variable on the right. In many languages, use = for assignment, but use = only when initializing in Palan. Using -> for assignment is a one of characteristic of the language.
+
+```
+// sort
+printf("before:");
+show(data);
+```
+Call printf of C standard library and display characters on the console. show () is a Palan function call that displays numbers in the array on the console. The definition of the show function is later. As long as it is within the scope, the order of describing function definitions and calls can be changed.
+
+```
+printf("after:");
+data ->> quicksort(0, N-1)
+    ->> data
+    -> show();
+```
+
+Execute the sort by passing the data array in quicksort function, obtain and display the result. You can call a function with a value specified as a function argument like the assignment by using ->. Also, assignments and function calls can be connected with ->, and in Palan they are called chain call. - >> moves ownership of the array. Variables that have passed ownership can not be used until obtain new ownership.
+
+```
+func show(int16[N] data)
+{
+```
+
+```
+func quicksort(int16[N] >>data, int32 left, right)
+    -> int16[N] data
+{
+```
+
+It defines a function to display inside an array and a function to perform sorting.
+Since a parameter defined as "int16[N] data" pass the copied array to the argument, changing the array in the function has no effect on the array of the caller.
+A parameter defined as "int16[N] >> data" require ownership, so copying does not occur because the reference is passed. "-> int16[N] data" is the definition of the return value, and when returning from the function it returns a reference to the variable "data".
+
+I will finish the explanation of the quick sort program so far. How was the programming of Palan?
