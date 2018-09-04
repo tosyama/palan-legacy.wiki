@@ -156,3 +156,13 @@ Since a parameter defined as "int16[N] data" pass the copied array to the argume
 A parameter defined as "int16[N] >> data" require ownership, so copying does not occur because the reference is passed. "-> int16[N] data" is the definition of the return value, and when returning from the function it returns a reference to the variable "data".
 
 I will finish the explanation of the quick sort program so far. How was the programming of Palan?
+
+# Environment
+The Palan compiler pac works on the following environment.
+- CPU: X86-64 Intel系 CPU
+- Memory: 2GB
+- OS: Ubuntu 16.04 LTS (64bit)
+- Library: g++ (gcc 5.4.0/ as,ld 2.26.1) or later, libboost-program-options
+
+# Installation
+Palan ver.0.1 does not provide a binary file for installation. You need to clone and build the source from github. Please read README.md for the build method.
