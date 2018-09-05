@@ -283,7 +283,52 @@ Fixed values ​​can be written directly in the source code.
 |:--|:--|:--|
 |Integer literal|Fixed integer value. It is treated as signed 64 bit integer. It is written in decimal.|-12345 12345|
 |Unsigned integer literal|Fixed value of positive integer. It is treated as an unsigned 64 bit integer. Add u after the decimal number.|12345u|
-|String Literal|A fixed value for the string. It can only be used as argument of C language function at ver0.1. Escape sequences are available.|”Hello World!\n”|
+|String literal|A fixed value for the string. It can only be used as argument of C language function at ver0.1. Escape sequences are available.|”Hello World!\n”|
 
 Array literal is not supposed at ver 0.1.
+
+## Variable
+When you write the declared variable name, the value of that variable is returned. It can be used for substitution, arithmetic operation, function argument, etc.
+
+## Assignment 
+Using the assignment operator ->, you can store the calculation results in variables. Values ​​are copied from the left side to the right side. It can also be assigned to multiple variables.
+
+```
+121 + 2 -> i; // Assign 123 to i
+i + 3 -> i; // Assign 126 to i
+
+123, 456 -> i, j; // Multiple assignments. Assign 123 for i and 456 for j
+f () -> i, j; // Function f returns multiple values, each of which can be assigned.
+```
+
+Note: Assignment is done immediately after left value evaluation at ver0.1, so you can not change values. In addition, this behavior may change in the future.
+
+```
+int 32 i, j = 1, 2;
+i, j -> j, i; // Do not swap. both i and j will be 1
+```
+
+If you use an assignment operator for an array variable or array of array, all elements are copied. (Deep copy)
+
+```
+int32[10] a, b;
+...
+a -> b;   // Deep copy
+```
+
+## Move ownership
+Ownership can be moved for objects such as arrays. Use the move operator - >> to move ownership. To move to the second and subsequent variables, add >> to the destination variable. Since you pass only the reference to the destination variable without copying the contents of the array, you can pass the value faster than assignment.
+The variable of ownership transfer source can not be used until ownership is acquired after moving. If you use it, it may cause a crash.
+
+```
+
+int32 [10] a, b, c, d;
+...
+a - >> b; // Move ownership of the contents of the array from a to b
+// 2-> a [2]; // Unusable
+
+b, c -> a, >> d; // Moves ownership from c to d at the same time "a" is regains ownership
+
+int32 [10] e << = a; // Move ownership and initialize
+```
 
