@@ -358,3 +358,17 @@ You can compare integers using comparison operators. If the comparison result is
 |<|Less than|Return 1 if the left value is less than the right value, return 0 if it is equal or larger.|if a <10 {...}|
 |>=|Greater than equal|Return 1 if the left value is greater than or equal to the right value, otherwise return 0.|if a> = 10 {...}|
 |<=|Less than equal|Return 1 if the left value is less than or equal to the right value, otherwise return 0|if a <= 10 {...}|
+
+## Integer promotion
+Integer types are promoted to 64-bit integers and computations and comparisons are done. Upper bits of the result are truncated at assignment. For signed integer and unsigned integer computation, unsigned integers are computed by treating them as signed integers. Note: Specifications are different from C language.
+
+## Conditional operation 
+The following condition operator can be used to judge complicated conditions.
+
+|Operator|Name|Description|Example|
+|:-------|:---|:----------|:------|
+|&&|And|Return 1 if the left value is not 0 and the right value is not 0, otherwise return 0. If the left value is 0, the expression for the right value is not evaluated.|if a>0 && a <= 10 {...}|
+|&brvbar;&brvbar;|Or|Return 1 if the left value is not 0 or the right value is not 0, otherwise return 0. If the left value is 1, the expression for the right value is not evaluated.|if a <0 &brvbar;&brvbar; a >= 10 {...}|
+|!|Not|Return 1 if the expression is 0, Return 0 if it is not 0.|if !(a<0) {...}|
+
+Note: Although it is often called boolean operation in other languages, since the actual operation is a conditional branch, it is defined as a conditional operation in Palan.
