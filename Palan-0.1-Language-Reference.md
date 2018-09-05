@@ -206,7 +206,7 @@ $ pac foo.pa
 ```
 Generate and execute the executable file named a.out. After execution, the object file and executable file are deleted.
 
-# comment
+# Comment
 After "//" description, it becomes a comment. The description is ignored until the end of the line and is not regarded as a program.
 
 ```
@@ -262,7 +262,7 @@ int32[3,4] m;     //3x4 multidimensional array. 3 array items that has 4 int32 i
 12 -> m[2,3];
 ```
 
-Array of Array
+## Array of Array
 Array of array can also be used by connecting []. Unlike multidimensional arrays, normal arrays and array of their  reference are generated.
 ```
 int32[10][3,4] arrayOfMat; // 
@@ -347,7 +347,7 @@ The following arithmetic operations can be performed on integers.
 Operators have priority. *, /,% Have higher priority than +, -.
 Basically the calculation of literals is finished in compile.
 
-Comparison operation
+## Comparison operation
 You can compare integers using comparison operators. If the comparison result is true, it is 1. If false, it is 0. You can use it wherever an expression can be used, but there are many opportunities to use it as a condition of an if statement or while statement.
 
 |Operator|Name|Description|Example|
@@ -372,3 +372,28 @@ The following condition operator can be used to judge complicated conditions.
 |!|Not|Return 1 if the expression is 0, Return 0 if it is not 0.|if !(a<0) {...}|
 
 Note: Although it is often called boolean operation in other languages, since the actual operation is a conditional branch, it is defined as a conditional operation in Palan.
+
+## Function call
+You can call functions in the scope defined and declared by specifying arguments in function names and (). If it is within the scope, there is no problem even if there is a function definition after calling. Some arguments require ownership. In that case you need to add ">>" after the argument to clarify that the variable will lose ownership. The return value can be received using the assignment operator or the move operator.
+
+Receiving the return value is not mandatory. The memory used by the return value not received is automatically released.
+
+```
+int32 x, y;
+int32 [10] a;
+int32 result;
+
+// Example of function call
+foo (); // no argument, do not receive return value.
+foo (x, y) -> result; // There is an argument, there is a return value.
+foo (a >>, x, y) - >> a, result; // Argument for moving ownership, multiple return values
+foo (a) -> a; // Passing by content copy
+
+func foo () {...} // The function definition can be later
+func foo (int32 x, y) {...}
+...
+```
+
+### Overload
+Palan allows you to define functions with the same function name but different arguments (overload). If there is an argument whose type and number exactly match at the time of invocation, that function will be called. If the type does not match exactly, if there is only one matching function after implicit type conversion such as integer etc., that function will be called. If two or more functions are matched, a compile error occurs.
+
