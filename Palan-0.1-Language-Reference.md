@@ -488,3 +488,51 @@ if a == 2 {
      // Execute when all conditional expressions are false (a is other than 2 and 3)
 }
 ```
+
+## While statement 
+To repeat the process depending on conditions, use the statement. As long as the conditional statement is true (other than 0), we will continue to execute the immediately following block. It is likely to cause CPU busy due to infinite loop, so coding of conditional expressions needs to be particularly careful.
+
+```
+int32 i = 0;
+while i <10 {
+// Repeat as long as the conditional expression is true (i is smaller than 10)
+    printf ("% d", i);
+    i + 1 -> i;
+}
+```
+
+Interruption of loop is not supported in ver0.1. (The break statement of C language)
+
+# Function
+A function is a series of processing. It takes an input as an argument, performs processing, then returns the output as a return value. In Palan's function definition, input and output can be expressed clearly.
+
+## Function definition
+To define Palan's function, describe the func keyword and function name, and then declare parameters to be received from the caller in (). If the function returns a value, declare the return value after ->. Write the processes to be performed in the block after the function declaration.
+
+```
+// Function definition with no argument, no return value
+func foo ()
+{    // Describe processing here
+}
+
+// Function definition with argument and no return value
+func foo (int32 a, b, int16 c)
+{
+    printf ("a:%d, b:%d c:%d \ n", a, b, c); // The parameters  can be handled as a normal variable
+}
+
+// Function definition with no argument and return value
+func bar () -> int 32 a, b, int16 c
+{
+   // Return value can also be treated as a variable.
+   / / The value at the end of the function is returned to the caller.
+   1 -> a; 2-> b; 3-> c;
+}
+
+// Function definition with argument and return value
+// The same variable name a can be specified for argument and return value.
+func bar (int32 a, b) -> int32 a, c
+{
+    1 -> c;
+}
+```
