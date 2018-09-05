@@ -152,7 +152,7 @@ func quicksort(int16[N] >>data, int32 left, right)
 ```
 
 It defines a function to display inside an array and a function to perform sorting.
-Since a parameter defined as "int16[N] data" pass the copied array to the argument, changing the array in the function has no effect on the array of the caller.
+Since a parameter defined as "int16[N] data" pass the copied array to the argument, changing the array in the function has no effect on the array of the caller.  
 A parameter defined as "int16[N] >> data" require ownership, so copying does not occur because the reference is passed. "-> int16[N] data" is the definition of the return value, and when returning from the function it returns a reference to the variable "data".
 
 I will finish the explanation of the quick sort program so far. How was the programming of Palan?
@@ -448,3 +448,43 @@ const Z = LEN;
 
 Constants can be used before definition if they are within the scope. However, if you use another constant in the definition of a constant, you must define that constant beforehand. In a child block, defining constants of the same name in the parent block overwrites them.
 
+# Control statement
+By using control statements such as if and while, you can control flow by branching and repeating processing.
+
+## Top level
+The code written outside the function definition is called the top level. The program runs sequentially from the top level, and it ends when it comes to the end of the top level. A return statement can not be used at the top level. To terminate your program, use the exit function of the standard C library.
+
+## Block
+The area enclosed by {} is a block. By using blocks you can limit variables, functions, constants and valid areas of that name. Normally, variables declared within a block can be used within that block and child block, not outside the block.  
+
+When processing goes out of the block, all the memory used by the variable declared in the block is released, so if you use the block appropriately, you can save memory.
+
+## If statement
+When you want to branch processing depending on conditions, use the if statement. The if statement evaluates the conditional expression. If the conditional expression is true (other than 0), the immediately following block is executed.
+
+```
+if a == 2 { // Describe conditional expression after if 
+    // Execute when conditional expression is true (a is 2)
+}
+```
+To perform another processing when the conditional expression is false (0), put an else statement after the if statement.
+
+```
+if a == 2 {
+     // Execute when conditional expression is true (a is 2)
+} else {
+     // Execute when the conditional expression is false (a is other than 2)
+}
+```
+
+Multiple conditional branches can be constructed by connecting else if statements.
+
+```
+if a == 2 {
+     // Execute when conditional expression is true (a is 2)
+} else if a == 3 {
+     // Execute when conditional expression is true (a is 3)
+} else {
+     // Execute when all conditional expressions are false (a is other than 2 and 3)
+}
+```
