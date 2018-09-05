@@ -397,3 +397,54 @@ func foo (int32 x, y) {...}
 ### Overload
 Palan allows you to define functions with the same function name but different arguments (overload). If there is an argument whose type and number exactly match at the time of invocation, that function will be called. If the type does not match exactly, if there is only one matching function after implicit type conversion such as integer etc., that function will be called. If two or more functions are matched, a compile error occurs.
 
+## Chain call
+You can call function by specifying arguments using assignment or Move operator, and you can apply return value of function to argument of next function call.  
+
+Compared with ordinary function calls, you can describe functions sequentially from left to right, so it is easier to express the flow of data and processing.  
+
+The left value of the assignment operator or the return value of the function are allocated in order from the beginning of the argument and the function is called.
+
+```
+int32 a, b;
+add(a, 3) -> b; // normal function call
+a -> add(3) -> b; // Argument specification with one assignment
+a, 3 -> add() -> b; // Argument specification with 2 assignments
+add(add(a, 3), 9) -> b; // normal function nested call
+a -> add(3) -> add(9) -> b; // Pass the return value of the function to the next function
+
+func add (int32 a, b) -> int32 c
+{...}
+```
+
+The Move operator applies only to the first argument. Palan ver0.1 do not provide a method to apply to the second and subsequent arguments, so in that case we need to use normal function calls.
+
+```
+byte[10] s1, s2;
+
+s1 ->> mix(>>s2) ->> s1, >>s2;
+// s1, s2 ->> mix(); // NG: The second argument is considered an assignment
+
+func mix(byte[10] >>a, >>b)
+   -> byte[10] a, b
+{...}
+```
+
+## Constant
+By using the const keyword, you can define numerical values ​​commonly used in programs as constants. You can specify literal or calculations between literals. Besides using it in expressions, it can also be used in the number of elements of array type declaration.
+
+```
+const M, N = 3, 4;
+const FORMAT = "bar:% d";
+const LEN = M * N; // computing literals
+int32 l, z = LEN, Z; // expression. Z is before definition but can be used
+
+func foo (int32 [M, N] m) // declaration of fixed array
+{
+    const FORMAT = "foo:% d"; // overwriting a constant
+    printf (FORMAT, LEN); // Constant LEN defined in the parent block can be used
+}
+const Z = LEN;
+```
+
+Constants can be used before definition if they are within the scope. However, if you use another constant in the definition of a constant, you must define that constant beforehand. In a child block, defining constants of the same name in the parent block overwrites them.
+
