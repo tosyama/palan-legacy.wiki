@@ -347,3 +347,14 @@ The following arithmetic operations can be performed on integers.
 Operators have priority. *, /,% Have higher priority than +, -.
 Basically the calculation of literals is finished in compile.
 
+Comparison operation
+You can compare integers using comparison operators. If the comparison result is true, it is 1. If false, it is 0. You can use it wherever an expression can be used, but there are many opportunities to use it as a condition of an if statement or while statement.
+
+|Operator|Name|Description|Example|
+|:-------|:---|:----------|:------|
+|==|Equal|Return 1 if the equal left and right values ​​are equal, otherwise return 0 .|if a == 10 {...}|
+|!=|Not equal|Return 1 if the left and right values ​​are not equal, return 0 if equal to.|if a! = 10 {...}|
+|>|Greater than|Return 1 if the left value is greater than the right value, return 0 if it is equal to or less than.|if a> 10 {...}|
+|<|Less than|Return 1 if the left value is less than the right value, return 0 if it is equal or larger.|if a <10 {...}|
+|>=|Greater than equal|Return 1 if the left value is greater than or equal to the right value, otherwise return 0.|if a> = 10 {...}|
+|<=|Less than equal|Return 1 if the left value is less than or equal to the right value, otherwise return 0|if a <= 10 {...}|
