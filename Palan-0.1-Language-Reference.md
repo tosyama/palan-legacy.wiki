@@ -332,3 +332,18 @@ b, c -> a, >> d; // Moves ownership from c to d at the same time "a" is regains 
 int32 [10] e << = a; // Move ownership and initialize
 ```
 
+## Arithmetic operation
+The following arithmetic operations can be performed on integers.
+
+|Operator|Description|Example|
+|:-------|:----------|:------|
+|+|Perform addition.|1 + 2 -> i; // 3|
+|-|Perform subtraction.|4-3 -> i; // 1|
+|*|Perform multiplication.|3 * 2 -> i; // 6|
+|/|Perform the quotient of division.The decimal point is truncated.|10/3 -> i; // 3|
+|%|Perform the remainder of division.|10% 3 -> i; // 1|
+|-|Returns negative number.|- i -> i;|
+
+Operators have priority. *, /,% Have higher priority than +, -.
+Basically the calculation of literals is finished in compile.
+
