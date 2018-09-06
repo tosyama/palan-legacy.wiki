@@ -648,7 +648,7 @@ syscall 60: exit();
 
 Note: Although it is possible to declare and use the program termination system call exit, if printf etc is used, it will end with output remaining in the buffer. When using printf, it is better to use the exit() function of the standard C library.
 
-## Memory management
+# Memory management
 Palan has no memory reservation like "new". Arrays are automatically allocated in the heap area at the time of declaration.
 
 There is no GC or "delete". The area secured in the heap area is freed when a variable with ownership of the variable goes out of scope or another ownership is moved.
