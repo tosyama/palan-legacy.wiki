@@ -536,3 +536,123 @@ func bar (int32 a, b) -> int32 a, c
     1 -> c;
 }
 ```
+
+## Parameter
+The value of the argument specified at the function call is passed to the parameter.
+In the parameter, type name and variable name are described. To declare multiple parameter, use "," to connect them. If the previous argument and type are the same, the type name can be omitted.
+
+Normally, the value of the variable of the caller is copied to the parameter. Even if you change the value of a parameter, the value of the variable of the caller does not change.
+
+```
+call int32 printf();
+
+func foo(int32 i, j, sbyte b, int32[10] a) // The part enclosed by () is parameter declarations
+{
+   printf("before: i=%d, a[3]=%d¥n", i, a[3]);
+   8,9 -> i, j;
+   33 -> b;
+   88 -> a[3];
+   printf("after: i=%d, a[3]=%d¥n", i, a[3]);
+}
+
+// Variable specified in argument
+int32 ii, jj = 3, 4;
+sbyte bb = 1;
+int32[10] arr;
+99 -> arr[3];
+
+foo(ii, jj, bb, arr);  // Call function
+printf("original: ii=%d¥n, arr[3]=%d", ii, arr[3]);
+```
+
+The output is as follows. The original variable has not been changed.
+
+```
+before: i=3, a[3]=99
+after: i=8, a[3]=88
+original: ii=3, arr[3]=99
+```
+
+If >> is specified before the parameter name, it requests ownership of the variable of the caller, not a copy. Because reference is passed, deep copy does not occur and delivery can be done at high speed. As it is, you can not use the caller variable, so declare the return value that normally returns the changed value to the caller.
+
+Arrangement of parameters that setting the main data place to be used for other functions as the first argument, and leaving the options and so on behind, makes it easier to use with chain calls.
+
+## Return value
+To return the processing result to the caller, use the return value.
+
+If the previous value and type are the same, the type name can be omitted.
+
+```
+func foo() -> int32 i, j, int16 l
+{
+  1,2,3 -> i, j, l;
+}
+```
+
+The value when the function exit of the variable specified as the return value is returned to the caller.
+```
+"%d, %d, %d\n", foo() -> printf(); // => 1, 2, 3
+```
+
+You can declare the same variables as parameters as return values. In that case, the value of the argument of the caller is assigned to the variable and it is used as it is for the return value.
+
+```
+func foo(int32 j) -> int32 i, j, int16 l // j used for both parameter and return value
+{
+  j+1 -> j;
+  1,2 -> i, l;
+}
+
+"%d, %d, %d\n", foo(10) -> printf(); // => 1, 11, 2
+```
+
+You can specify only type and not write variable name. In that case, all return values ​​must be type declarations only. When returning the function, it is necessary to describe all the return value with the return statement.
+
+```
+func foo() -> int32, int32, int16
+{
+   return 1,2,3;  // must
+}
+
+"%d, %d, %d\n", foo() -> printf(); // => 1, 2, 3
+```
+
+## Return statement
+Use the return statement to terminate processing anywhere in the function.  
+
+In the return statement, you can specify the value to be returned to the caller by an expression, but if the variable name is specified in the return value declaration, it is the value of that variable, so the value to return is unnecessary.  
+
+If the declaration of return value is only type name, return value is necessary.
+The return statement can not be used in top level processing. To terminate processing, use the exit function etc. of the standard C library.
+
+## C function
+The program of Palan of ver0.1 is linked with the standard C library. By writing ccall declaration, you can use functions of standard C library such as printf. It is necessary to replace C language return type, int / long long etc. with Palan types int32, int64 etc. void is not required.  
+
+There is no parameter declaration. The calling argument is passed to the function as is.
+Unfortunately, as it is now a draft implementation, we can not use structures, macros, global variables, etc.
+
+```
+ccall int32 printf (); // has a return value
+ccall exit (); // no return value
+```
+
+## System call
+Linux (64 bit) system call can be used by syscall declaration. A system call can specify an arbitrary name and can be used like a function. At declaration, declare the type of system call number and return value and the corresponding function name.  
+
+There is no parameter declaration. The calling argument is passed to the function as is.
+
+```
+syscall 1: int64 write();
+syscall 60: exit();
+```
+
+Note: Although it is possible to declare and use the program termination system call exit, if printf etc is used, it will end with output remaining in the buffer. When using printf, it is better to use the exit() function of the standard C library.
+
+## Memory management
+Palan has no memory reservation like "new". Arrays are automatically allocated in the heap area at the time of declaration.
+
+There is no GC or "delete". The area secured in the heap area is freed when a variable with ownership of the variable goes out of scope or another ownership is moved.
+
+Memory release is done instantaneously, unlike GC. Compared to GC, the processing speed may be reduced by the release processing, but it is always possible to maintain stable performance and minimum memory, and there is nothing that suddenly stops processing with sudden GC.
+
+Arrays allocated at the top level are released from the OS at the same time at the end of the program so that individual release processing is not performed.
