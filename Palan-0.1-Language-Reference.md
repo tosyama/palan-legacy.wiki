@@ -159,7 +159,7 @@ I will finish the explanation of the quick sort program so far. How was the prog
 
 # Environment
 The Palan compiler pac works on the following environment.
-- CPU: X86-64 Intel系 CPU
+- CPU: X86-64 Intel base CPU
 - Memory: 2GB
 - OS: Ubuntu 16.04 LTS (64bit)
 - Library: g++ (gcc 5.4.0/ as,ld 2.26.1) or later, libboost-program-options
